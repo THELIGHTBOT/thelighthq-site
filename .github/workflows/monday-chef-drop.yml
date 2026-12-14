@@ -1,0 +1,46 @@
+name: Monday Surprise Chef Drop
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-monday-drop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate weekly surprise recipe with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is not set"
+            exit 1
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          PROMPT="Generate a unique, bold Chef TheLight Monday Surprise Drop recipe for $TODAY. Return ONLY valid JSON with keys: dropDate (string YYYY-MM-DD), chef (Chef TheLight), title (string), subtitle (Every Monday Surprise Drop), description (string), prepTime (string), cookTime (string), servings (number), ingredients (array of strings), steps (array of strings)."
+          PAYLOAD=$(jq -n --arg p "$PROMPT" '{contents:[{parts:[{text:$p}]}], generationConfig:{responseMimeType:"application/json"}}')
+          curl -sS -X POST \
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            | jq -r '.candidates[0].content.parts[0].text' \
+            | jq '.' > public/recipes/weekly-drop.json
+
+      - name: Commit and push updated recipe
+        run: |
+          git config user.name "THELIGHTBOT"
+          git config user.email "bot@thelighthq.com"
+          git add public/recipes/weekly-drop.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Chef TheLight Monday Surprise Drop ($(date -u +%Y-%m-%d))"
+            git push
+          fi
