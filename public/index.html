@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheLightHQ — Neon Vegas &amp; Chef TheLight</title>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-82S22WW9JZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-82S22WW9JZ');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4697049863263874" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #05080a;
+      --card: rgba(10, 18, 24, 0.88);
+      --neon: #00ff9d;
+      --pink: #ff2e93;
+      --cyan: #00e5ff;
+      --text: #e6f4f1;
+      --muted: #8ea6a0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #matrix-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      text-shadow: 0 0 18px rgba(0, 255, 157, 0.45);
+    }
+    header p { color: var(--muted); margin-top: 0.5rem; }
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(0, 255, 157, 0.28);
+      border-radius: 14px;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    .card.neon-vegas { border-color: rgba(255, 46, 147, 0.45); }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--neon);
+      margin-bottom: 0.75rem;
+    }
+    .neon-vegas .badge {
+      background: rgba(255, 46, 147, 0.16);
+      color: var(--pink);
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 0.6rem; color: #fff; }
+    h3 { font-size: 1rem; margin: 1rem 0 0.4rem; color: var(--cyan); }
+    ul, ol { padding-left: 1.2rem; color: var(--text); }
+    li { margin-bottom: 0.3rem; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.6rem 0 1rem;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      color: #05080a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .releases { margin-top: 1.5rem; }
+    .release-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .release-item:last-child { border-bottom: none; }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <main class="container">
+    <header>
+      <h1>THELIGHTHQ</h1>
+      <p>Digital Arcade, Audio &amp; Culinary Drops</p>
+    </header>
+
+    <section class="grid">
+      <article class="card" id="chef-drop-widget">
+        <span class="badge">Chef TheLight • Every Monday Surprise Drop</span>
+        <h2 id="drop-title">Loading Monday Surprise Recipe...</h2>
+        <div class="meta" id="drop-meta"></div>
+        <p id="drop-desc"></p>
+        <h3>Ingredients</h3>
+        <ul id="drop-ingredients"></ul>
+        <h3>Steps</h3>
+        <ol id="drop-steps"></ol>
+      </article>
+
+      <article class="card neon-vegas">
+        <span class="badge">Featured Arcade</span>
+        <h2>NEON.VEGAS.RUN</h2>
+        <p>Outrun the Strip through procedural neon canyons, synthwave pulses, and midnight overdrive.</p>
+        <a class="btn" href="#featured-releases">Launch NEON.VEGAS.RUN</a>
+      </article>
+    </section>
+
+    <section class="card releases" id="featured-releases">
+      <span class="badge">Catalog</span>
+      <h2>Featured Releases</h2>
+      <div class="release-item">
+        <strong>NEON.VEGAS.RUN</strong> — Endless Cyber-Desert Runner
+      </div>
+      <div class="release-item">
+        <strong>Chef TheLight Monday Drop</strong> — Automated Weekly Culinary Dispatch
+      </div>
+      <div class="release-item">
+        <strong>Matrix Signal Pack</strong> — Ambient Terminal Visuals &amp; Audio
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 TheLightHQ. Powered by Cloudflare Workers.
+    </footer>
+  </main>
+
+  <script>
+    // Matrix Backdrop
+    (function () {
+      const canvas = document.getElementById('matrix-canvas');
+      const ctx = canvas.getContext('2d');
+      const chars = '01THELIGHTHQNEONVEGAS';
+      let cols, drops;
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        cols = Math.floor(canvas.width / 16);
+        drops = Array(cols).fill(1);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      setInterval(function () {
+        ctx.fillStyle = 'rgba(5, 8, 10, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#00ff9d';
+        ctx.font = '14px monospace';
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * 16, drops[i] * 16);
+          if (drops[i] * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
+        }
+      }, 50);
+    })();
+
+    // Load Chef TheLight Monday Surprise Drop
+    fetch('/recipes/weekly-drop.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        document.getElementById('drop-title').textContent = data.title || 'Monday Surprise Recipe';
+        document.getElementById('drop-desc').textContent = data.description || '';
+        document.getElementById('drop-meta').textContent =
+          'Drop: ' + (data.dropDate || '') +
+          ' • Prep: ' + (data.prepTime || '') +
+          ' • Cook: ' + (data.cookTime || '') +
+          ' • Servings: ' + (data.servings || '');
+        const ing = document.getElementById('drop-ingredients');
+        ing.innerHTML = '';
+        (data.ingredients || []).forEach(function (item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ing.appendChild(li);
+        });
+        const steps = document.getElementById('drop-steps');
+        steps.innerHTML = '';
+        (data.steps || []).forEach(function (step) {
+          const li = document.createElement('li');
+          li.textContent = step;
+          steps.appendChild(li);
+        });
+      })
+      .catch(function () {
+        document.getElementById('drop-title').textContent = 'Monday Drop Coming Soon';
+      });
+  </script>
+</body>
+</html>
