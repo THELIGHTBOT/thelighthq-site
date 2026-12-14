@@ -1,46 +1,133 @@
-name: Monday Surprise Chef Drop
+name: Chef TheLight Monday Surprise Drop
 
 on:
   schedule:
-    - cron: '0 13 * * 1'
+    - cron: '0 16 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  generate-monday-drop:
+  drop:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate weekly surprise recipe with Gemini
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate or Rotate Weekly Chef Drop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "GEMINI_API_KEY secret is not set"
-            exit 1
-          fi
-          TODAY=$(date -u +%Y-%m-%d)
-          PROMPT="Generate a unique, bold Chef TheLight Monday Surprise Drop recipe for $TODAY. Return ONLY valid JSON with keys: dropDate (string YYYY-MM-DD), chef (Chef TheLight), title (string), subtitle (Every Monday Surprise Drop), description (string), prepTime (string), cookTime (string), servings (number), ingredients (array of strings), steps (array of strings)."
-          PAYLOAD=$(jq -n --arg p "$PROMPT" '{contents:[{parts:[{text:$p}]}], generationConfig:{responseMimeType:"application/json"}}')
-          curl -sS -X POST \
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}" \
-            -H "Content-Type: application/json" \
-            -d "$PAYLOAD" \
-            | jq -r '.candidates[0].content.parts[0].text' \
-            | jq '.' > public/recipes/weekly-drop.json
+          node -e '
+          const fs = require("fs");
+          const path = "public/recipes/weekly-drop.json";
+          const dropDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+          const vault = [
+            {
+              title: "Neon Vegas Midnight Truffle Ramen",
+              chef: "Chef TheLight",
+              prepTime: "15 mins",
+              cookTime: "20 mins",
+              servings: 2,
+              difficulty: "Medium",
+              description: "A rich, umami-packed midnight ramen infused with black garlic oil, truffle tare, and charred chashu.",
+              ingredients: ["2 packs fresh ramen noodles", "4 cups rich tonkotsu or miso broth", "1 tbsp black truffle oil", "2 soft-boiled jammy eggs", "4 slices seared chashu pork", "2 scallions, thinly sliced", "1 tbsp toasted sesame seeds"],
+              instructions: ["Simmer broth with a splash of soy sauce and mirin for 10 minutes.", "Boil ramen noodles according to package directions, drain well.", "Divide noodles into warm bowls and ladle hot broth over top.", "Top with chashu, halved jammy eggs, scallions, sesame seeds, and drizzle with truffle oil."],
+              chefNote: "Best enjoyed after midnight under neon lights."
+            },
+            {
+              title: "Electric Strip Spicy Honey Crispy Chicken",
+              chef: "Chef TheLight",
+              prepTime: "20 mins",
+              cookTime: "15 mins",
+              servings: 2,
+              difficulty: "Medium",
+              description: "Ultra-crispy double-fried chicken thighs glazed in a smoky Vegas chili-honey reduction with pickled jalapeños.",
+              ingredients: ["1 lb boneless chicken thighs, cubed", "1/2 cup potato starch", "1/4 cup wildflower honey", "2 tbsp sriracha or chili crisp", "1 tbsp rice vinegar", "1/2 tsp smoked paprika", "Pickled jalapeños and scallions for garnish"],
+              instructions: ["Toss chicken in potato starch and smoked paprika until evenly coated.", "Fry at 350F until golden, rest 2 minutes, then double-fry until extra crisp.", "Whisk honey, chili crisp, and rice vinegar in a warm skillet until bubbling.", "Toss crispy chicken in the glaze and garnish with pickled jalapeños and scallions."],
+              chefNote: "Double-frying is the secret to keeping the crunch under the glaze."
+            },
+            {
+              title: "Cyber Grid Miso Butter Lobster Pasta",
+              chef: "Chef TheLight",
+              prepTime: "15 mins",
+              cookTime: "15 mins",
+              servings: 2,
+              difficulty: "Easy",
+              description: "Silky linguine emulsified with white miso butter, sweet lobster meat, yuzu zest, and toasted nori.",
+              ingredients: ["8 oz linguine", "8 oz cooked lobster meat, chopped", "3 tbsp unsalted butter", "1.5 tbsp white miso paste", "1 tsp yuzu or lemon zest", "2 cloves garlic, minced", "1 tbsp shredded nori"],
+              instructions: ["Cook linguine in salted water until al dente, reserving 1/2 cup pasta water.", "Melt butter over medium-low heat, sauté garlic 1 minute, then whisk in miso paste.", "Add pasta water to create a glossy emulsion, then toss in linguine and lobster.", "Finish with yuzu zest and shredded nori before serving."],
+              chefNote: "Keep the heat low when adding miso so it stays sweet and silky."
+            },
+            {
+              title: "Fremont Gold Steak & Black Garlic Chimichurri",
+              chef: "Chef TheLight",
+              prepTime: "15 mins",
+              cookTime: "12 mins",
+              servings: 2,
+              difficulty: "Easy",
+              description: "Cast-iron seared ribeye sliced thin and crowned with a punchy roasted black garlic herb chimichurri.",
+              ingredients: ["12 oz ribeye steak", "4 cloves black garlic, mashed", "1/2 cup fresh parsley, finely chopped", "1/4 cup olive oil", "1 tbsp red wine vinegar", "1/2 tsp crushed red pepper flakes", "Flaky sea salt and black pepper"],
+              instructions: ["Mix mashed black garlic, parsley, olive oil, vinegar, and chili flakes.", "Season ribeye generously and sear in a smoking-hot cast-iron skillet 3-4 mins per side.", "Rest steak 8 minutes, then slice against the grain.", "Spoon black garlic chimichurri generously over the warm slices."],
+              chefNote: "Black garlic adds deep balsamic sweetness without overpowering the steak."
+            }
+          ];
+
+          async function run() {
+            let currentTitle = "";
+            if (fs.existsSync(path)) {
+              try { currentTitle = JSON.parse(fs.readFileSync(path, "utf8")).title || ""; } catch {}
+            }
+            let recipe = null;
+            const apiKey = process.env.GEMINI_API_KEY;
+            if (apiKey && apiKey.trim()) {
+              try {
+                const prompt = "Create a bold, original Chef TheLight Monday Surprise Drop recipe JSON (different from: " + currentTitle + "). Return ONLY valid JSON with keys: title, chef (\"Chef TheLight\"), dropDate (\"" + dropDate + "\"), prepTime, cookTime, servings (number), difficulty, description, ingredients (array of strings), instructions (array of strings), chefNote.";
+                const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey.trim()), {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { responseMimeType: "application/json" }
+                  })
+                });
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                  recipe = JSON.parse(text);
+                  recipe.chef = "Chef TheLight";
+                  recipe.dropDate = dropDate;
+                }
+              } catch (e) {
+                console.error("Gemini fallback triggered:", e.message);
+              }
+            }
+            if (!recipe) {
+              const idx = vault.findIndex(r => r.title === currentTitle);
+              const next = vault[(idx + 1) % vault.length];
+              recipe = { ...next, dropDate };
+            }
+            fs.mkdirSync("public/recipes", { recursive: true });
+            fs.writeFileSync(path, JSON.stringify(recipe, null, 2) + "\n");
+            console.log("Updated weekly-drop.json:", recipe.title, recipe.dropDate);
+          }
+          run();
+          '
 
       - name: Commit and push updated recipe
         run: |
-          git config user.name "THELIGHTBOT"
-          git config user.email "bot@thelighthq.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/recipes/weekly-drop.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
           else
-            git commit -m "Chef TheLight Monday Surprise Drop ($(date -u +%Y-%m-%d))"
+            git commit -m "Chef TheLight Monday Surprise Drop"
             git push
           fi
