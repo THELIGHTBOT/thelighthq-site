@@ -1,26 +1,26 @@
 {
-  "title": "Cyber Grid Miso Butter Lobster Pasta",
+  "title": "Fremont Gold Steak & Black Garlic Chimichurri",
   "chef": "Chef TheLight",
   "prepTime": "15 mins",
-  "cookTime": "15 mins",
+  "cookTime": "12 mins",
   "servings": 2,
   "difficulty": "Easy",
-  "description": "Silky linguine emulsified with white miso butter, sweet lobster meat, yuzu zest, and toasted nori.",
+  "description": "Cast-iron seared ribeye sliced thin and crowned with a punchy roasted black garlic herb chimichurri.",
   "ingredients": [
-    "8 oz linguine",
-    "8 oz cooked lobster meat, chopped",
-    "3 tbsp unsalted butter",
-    "1.5 tbsp white miso paste",
-    "1 tsp yuzu or lemon zest",
-    "2 cloves garlic, minced",
-    "1 tbsp shredded nori"
+    "12 oz ribeye steak",
+    "4 cloves black garlic, mashed",
+    "1/2 cup fresh parsley, finely chopped",
+    "1/4 cup olive oil",
+    "1 tbsp red wine vinegar",
+    "1/2 tsp crushed red pepper flakes",
+    "Flaky sea salt and black pepper"
   ],
   "instructions": [
-    "Cook linguine in salted water until al dente, reserving 1/2 cup pasta water.",
-    "Melt butter over medium-low heat, sauté garlic 1 minute, then whisk in miso paste.",
-    "Add pasta water to create a glossy emulsion, then toss in linguine and lobster.",
-    "Finish with yuzu zest and shredded nori before serving."
+    "Mix mashed black garlic, parsley, olive oil, vinegar, and chili flakes.",
+    "Season ribeye generously and sear in a smoking-hot cast-iron skillet 3-4 mins per side.",
+    "Rest steak 8 minutes, then slice against the grain.",
+    "Spoon black garlic chimichurri generously over the warm slices."
   ],
-  "chefNote": "Keep the heat low when adding miso so it stays sweet and silky.",
-  "dropDate": "2026-12-14"
+  "chefNote": "Black garlic adds deep balsamic sweetness without overpowering the steak.",
+  "dropDate": "2026-12-21"
 }
