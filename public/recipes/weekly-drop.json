@@ -1,26 +1,26 @@
 {
-  "title": "Fremont Gold Steak & Black Garlic Chimichurri",
+  "title": "Neon Vegas Midnight Truffle Ramen",
   "chef": "Chef TheLight",
   "prepTime": "15 mins",
-  "cookTime": "12 mins",
+  "cookTime": "20 mins",
   "servings": 2,
-  "difficulty": "Easy",
-  "description": "Cast-iron seared ribeye sliced thin and crowned with a punchy roasted black garlic herb chimichurri.",
+  "difficulty": "Medium",
+  "description": "A rich, umami-packed midnight ramen infused with black garlic oil, truffle tare, and charred chashu.",
   "ingredients": [
-    "12 oz ribeye steak",
-    "4 cloves black garlic, mashed",
-    "1/2 cup fresh parsley, finely chopped",
-    "1/4 cup olive oil",
-    "1 tbsp red wine vinegar",
-    "1/2 tsp crushed red pepper flakes",
-    "Flaky sea salt and black pepper"
+    "2 packs fresh ramen noodles",
+    "4 cups rich tonkotsu or miso broth",
+    "1 tbsp black truffle oil",
+    "2 soft-boiled jammy eggs",
+    "4 slices seared chashu pork",
+    "2 scallions, thinly sliced",
+    "1 tbsp toasted sesame seeds"
   ],
   "instructions": [
-    "Mix mashed black garlic, parsley, olive oil, vinegar, and chili flakes.",
-    "Season ribeye generously and sear in a smoking-hot cast-iron skillet 3-4 mins per side.",
-    "Rest steak 8 minutes, then slice against the grain.",
-    "Spoon black garlic chimichurri generously over the warm slices."
+    "Simmer broth with a splash of soy sauce and mirin for 10 minutes.",
+    "Boil ramen noodles according to package directions, drain well.",
+    "Divide noodles into warm bowls and ladle hot broth over top.",
+    "Top with chashu, halved jammy eggs, scallions, sesame seeds, and drizzle with truffle oil."
   ],
-  "chefNote": "Black garlic adds deep balsamic sweetness without overpowering the steak.",
-  "dropDate": "2026-12-21"
+  "chefNote": "Best enjoyed after midnight under neon lights.",
+  "dropDate": "2026-12-28"
 }
