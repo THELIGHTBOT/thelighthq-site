@@ -365,8 +365,9 @@ ${urls
 
     // 4. Monetization: ads.txt
     if (path === "/ads.txt") {
+      const pubId = ADSENSE_ID.replace(/^ca-/, "");
       return new Response(
-        "google.com, pub-4697049863263874, DIRECT, f08c47fec0942fa0\n",
+        `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`,
         {
           headers: {
             ...SECURITY_HEADERS,
@@ -470,7 +471,16 @@ ${urls
 
     // 7. Fall back to static assets in ./public (index.html, recipes/*)
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      const headers = new Headers(assetRes.headers);
+      for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+        headers.set(key, value);
+      }
+      return new Response(assetRes.body, {
+        status: assetRes.status,
+        statusText: assetRes.statusText,
+        headers
+      });
     }
 
     return new Response("Not Found", { status: 404, headers: SECURITY_HEADERS });

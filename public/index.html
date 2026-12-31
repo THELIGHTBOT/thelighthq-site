@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TheLightHQ — Neon Vegas &amp; Chef TheLight</title>
+  <meta name="description" content="TheLightHQ — Play NEON.VEGAS.RUN, explore Chef TheLight's weekly recipe drops, and stream music by TheLight." />
+  <link rel="canonical" href="https://thelighthq.com/" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <meta name="theme-color" content="#00f0ff" />
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-82S22WW9JZ"></script>
   <script>
@@ -122,6 +127,26 @@
       color: var(--muted);
       font-size: 0.85rem;
     }
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 0.65rem;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--cyan); }
+    .chef-note {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
@@ -142,13 +167,14 @@
         <ul id="drop-ingredients"></ul>
         <h3>Steps</h3>
         <ol id="drop-steps"></ol>
+        <p class="chef-note" id="drop-note" hidden></p>
       </article>
 
       <article class="card neon-vegas">
         <span class="badge">Featured Arcade</span>
         <h2>NEON.VEGAS.RUN</h2>
         <p>Outrun the Strip through procedural neon canyons, synthwave pulses, and midnight overdrive.</p>
-        https://play.thelighthq.com
+        <a class="btn" href="https://play.thelighthq.com/">Play NEON.VEGAS.RUN</a>
       </article>
     </section>
 
@@ -167,7 +193,13 @@
     </section>
 
     <footer>
-      &copy; 2026 TheLightHQ. Powered by Cloudflare Workers.
+      <nav aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <p>&copy; 2026 TheLightHQ. Powered by Cloudflare Workers.</p>
     </footer>
   </main>
 
@@ -220,11 +252,20 @@
         });
         const steps = document.getElementById('drop-steps');
         steps.innerHTML = '';
-        (data.steps || []).forEach(function (step) {
+        (data.instructions || data.steps || []).forEach(function (step) {
           const li = document.createElement('li');
           li.textContent = step;
           steps.appendChild(li);
         });
+        const noteEl = document.getElementById('drop-note');
+        if (noteEl) {
+          if (data.chefNote) {
+            noteEl.textContent = "Chef's Note: " + data.chefNote;
+            noteEl.hidden = false;
+          } else {
+            noteEl.hidden = true;
+          }
+        }
       })
       .catch(function () {
         document.getElementById('drop-title').textContent = 'Monday Drop Coming Soon';
